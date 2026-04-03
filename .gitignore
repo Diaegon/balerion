@@ -1,0 +1,7 @@
+data/
+.env
+.env.prod
+__pycache__/
+.coverage
+.mypy_cache/
+.ruff_cache/

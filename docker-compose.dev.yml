@@ -1,0 +1,16 @@
+services:
+  agent:
+    build:
+      context: .
+      args:
+        INSTALL_DEV: "true"
+    volumes:
+      # Hot reload: local source code is mounted directly
+      - ./balerion:/app/balerion
+      # SQLite DB persists on the host between container restarts
+      - ./data:/app/data
+    env_file: .env
+    environment:
+      - LOG_LEVEL=DEBUG
+      - LOG_FORMAT=text
+    # No restart policy: crashes are visible and informative in dev

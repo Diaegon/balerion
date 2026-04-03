@@ -1,0 +1,34 @@
+services:
+  agent:
+    build:
+      context: .
+      args:
+        INSTALL_DEV: "false"
+    restart: always
+    env_file: .env.prod
+    environment:
+      - LOG_LEVEL=INFO
+      - LOG_FORMAT=json
+    volumes:
+      # Persist data (DB + attachments) on the host — no code mounts
+      - balerion_data:/app/data
+    # No ports: Telegram uses long-polling (outbound HTTPS), IMAP is outbound TCP.
+    # No inbound connections needed.
+
+  # Uncomment to enable PostgreSQL instead of SQLite in production.
+  # Set DATABASE_URL=postgresql://balerion:secret@db:5432/balerion in .env.prod
+  #
+  # db:
+  #   image: postgres:16-alpine
+  #   restart: always
+  #   env_file: .env.prod
+  #   environment:
+  #     - POSTGRES_USER=balerion
+  #     - POSTGRES_DB=balerion
+  #     - POSTGRES_PASSWORD_FILE=/run/secrets/db_password
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+volumes:
+  balerion_data:
+  # pgdata:
